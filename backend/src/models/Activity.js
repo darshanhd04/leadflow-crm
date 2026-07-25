@@ -28,8 +28,12 @@ const activitySchema = new mongoose.Schema(
         "Lead Deleted",
         "Status Changed",
         "Note Added",
+        "Follow-up Updated",
+        "Follow-up Scheduled",
+        "Follow-up Completed",
       ],
     },
+
 
     // Additional information
     details: {
