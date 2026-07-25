@@ -153,30 +153,6 @@ function Login() {
               </p>
             </div>
 
-            {/* Quick Demo Credentials Banner */}
-            {!isRegister && (
-              <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-                  Available Test Accounts (Password: <code className="text-brand-400">123456</code>)
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setFormData({ email: "darshan@example.com", password: "123456" })}
-                    className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200 hover:text-white hover:border-brand-500 transition-all"
-                  >
-                    darshan@example.com
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFormData({ email: "admin@gmail.com", password: "123456" })}
-                    className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200 hover:text-white hover:border-brand-500 transition-all"
-                  >
-                    admin@gmail.com
-                  </button>
-                </div>
-              </div>
-            )}
 
 
           {errorMsg && (
