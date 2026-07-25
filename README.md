@@ -8,11 +8,12 @@
 
 This project was developed as part of the **Digital Heroes Training Task**.
 
-**Live Demo:** (Add after deployment)
+**Live Demo:**
 
-**Frontend:** https://your-frontend-url.vercel.app
+**Frontend:** https://leadflow-crm-swart.vercel.app
 
-**Backend:** https://your-backend-url.onrender.com
+**Backend:** https://leadflow-crm-mz1p.onrender.com
+
 
 ---
 
