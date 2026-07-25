@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
-import { FaCalendarAlt, FaCheckCircle, FaClock, FaExclamationTriangle, FaEye } from "react-icons/fa";
+import { toast } from "react-toastify";
+import { FaCheckCircle, FaEye } from "react-icons/fa";
+import { completeFollowUp } from "../../services/followUpService";
 
-function FollowUpTable({ leads = [], title }) {
+function FollowUpTable({ leads = [], title, onRefresh }) {
   const getStatusBadge = (status) => {
     switch (status) {
       case "Completed":
@@ -12,6 +14,16 @@ function FollowUpTable({ leads = [], title }) {
         return "bg-rose-50 text-rose-700 border-rose-200";
       default:
         return "bg-slate-100 text-slate-700 border-slate-200";
+    }
+  };
+
+  const handleComplete = async (leadId) => {
+    try {
+      await completeFollowUp(leadId);
+      toast.success("Follow-up marked as completed.");
+      if (onRefresh) onRefresh();
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Failed to complete follow-up.");
     }
   };
 
@@ -84,13 +96,25 @@ function FollowUpTable({ leads = [], title }) {
                   </td>
 
                   <td className="px-6 py-4 text-center">
-                    <Link
-                      to={`/leads/${lead._id}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-600 text-slate-700 text-xs font-semibold transition-colors"
-                    >
-                      <FaEye />
-                      <span>View</span>
-                    </Link>
+                    <div className="flex items-center justify-center gap-2">
+                      {lead.followUpStatus !== "Completed" && (
+                        <button
+                          onClick={() => handleComplete(lead._id)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition-colors"
+                          title="Mark Completed"
+                        >
+                          <FaCheckCircle />
+                          <span>Done</span>
+                        </button>
+                      )}
+                      <Link
+                        to={`/leads/${lead._id}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-600 text-slate-700 text-xs font-semibold transition-colors"
+                      >
+                        <FaEye />
+                        <span>View</span>
+                      </Link>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -102,4 +126,5 @@ function FollowUpTable({ leads = [], title }) {
   );
 }
 
-export default FollowUpTable;
+export default FollowUpTable;
+

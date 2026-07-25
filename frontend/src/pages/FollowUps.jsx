@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { FaCalendarCheck, FaClock, FaCheckCircle, FaExclamationTriangle } from "react-icons/fa";
+import { FaCalendarCheck, FaClock, FaCheckCircle, FaExclamationTriangle, FaPlus } from "react-icons/fa";
 
 import Layout from "../components/layout/Layout";
 import FollowUpTable from "../components/followups/FollowUpTable";
+import AddFollowUpModal from "../components/followups/AddFollowUpModal";
 
 import {
   getTodayFollowUps,
@@ -15,6 +16,7 @@ function FollowUps() {
   const [todayLeads, setTodayLeads] = useState([]);
   const [upcomingLeads, setUpcomingLeads] = useState([]);
   const [overdueLeads, setOverdueLeads] = useState([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [loading, setLoading] = useState(true);
 
@@ -62,7 +64,23 @@ function FollowUps() {
             Keep track of today's priority calls, upcoming pipeline demos, and overdue reminders.
           </p>
         </div>
+
+        <button
+          onClick={() => setIsModalOpen(true)}
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 active:scale-95 text-white font-semibold text-xs shadow-glow transition-all"
+        >
+          <FaPlus />
+          <span>Schedule Follow-up</span>
+        </button>
       </div>
+
+      {/* Add Follow-up Modal */}
+      <AddFollowUpModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSuccess={fetchFollowUps}
+      />
+
 
       {/* Metric Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -117,10 +135,11 @@ function FollowUps() {
         </div>
       ) : (
         <div className="space-y-6">
-          <FollowUpTable title="Today's Priority Follow-ups" leads={todayLeads} />
-          <FollowUpTable title="Upcoming Pipeline Tasks" leads={upcomingLeads} />
-          <FollowUpTable title="Overdue Follow-up Reminders" leads={overdueLeads} />
+          <FollowUpTable title="Today's Priority Follow-ups" leads={todayLeads} onRefresh={fetchFollowUps} />
+          <FollowUpTable title="Upcoming Pipeline Tasks" leads={upcomingLeads} onRefresh={fetchFollowUps} />
+          <FollowUpTable title="Overdue Follow-up Reminders" leads={overdueLeads} onRefresh={fetchFollowUps} />
         </div>
+
       )}
     </Layout>
   );
